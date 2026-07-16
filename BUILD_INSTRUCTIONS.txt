@@ -1,0 +1,68 @@
+======================================================================
+ALPHA CONTROLLER — Instructions pour créer le .exe (à faire une fois)
+======================================================================
+
+Tout se fait SUR TON PC WINDOWS (je ne peux pas compiler un .exe
+depuis mon environnement Linux). Voici la marche à suivre :
+
+1) Mets ces 4 fichiers dans le MEME dossier :
+   - alpha_controller_gui.py
+   - alpha_controller.ico
+   - logo_display.png
+   - (ce fichier d'instructions, optionnel)
+
+2) Ouvre un terminal (PowerShell ou l'invite PyCharm) dans ce dossier
+   et installe les dépendances :
+
+   pip install vgamepad pynput customtkinter pillow pyinstaller
+
+3) Compile l'exe avec cette commande (tout sur une seule ligne) :
+
+   pyinstaller --onefile --windowed --collect-all vgamepad --collect-all customtkinter --icon=alpha_controller.ico --add-data "logo_display.png;." --name "Alpha Controller" alpha_controller_gui.py
+
+   Explication des options :
+   --onefile   : un seul .exe autonome (pas de dossier de fichiers annexes)
+   --windowed  : pas de fenêtre console noire qui reste ouverte
+   --icon      : utilise ton logo comme icône de l'exe
+   --name      : nom du fichier final
+
+4) Ton exe se trouve dans le dossier "dist" qui vient d'être créé :
+
+   dist\Alpha Controller.exe
+
+   C'est CE fichier que tu partages à tes amis (avec le README.txt
+   ci-joint). Le dossier "build" et le fichier .spec peuvent être
+   supprimés, ils ne servent qu'à la compilation.
+
+======================================================================
+CE QUE TES AMIS DOIVENT FAIRE (à mettre dans un message ou le README)
+======================================================================
+
+1. Installer ViGEmBus (une seule fois, driver système) :
+   https://github.com/ViGEm/ViGEmBus/releases
+   -> télécharger et lancer le .exe d'installation, redémarrer si demandé
+
+2. Double-cliquer sur "Alpha Controller.exe"
+   -> une fenêtre s'ouvre avec le logo et un bouton "Connecter".
+
+3. Cliquer sur "Connecter" (le bouton devient rouge "Déconnecter"
+   et le point passe au vert = actif).
+
+4. Lancer le jeu et choisir "Manette / Gamepad" comme mode de contrôle.
+
+5. Pour arrêter : cliquer sur "Déconnecter", ou "Quitter" pour fermer
+   l'appli complètement.
+
+Mapping clavier (QWERTY) :
+  Déplacement : W A S D        Visée : souris
+  A = Espace   B = Ctrl gauche   X = E   Y = R
+  LB = Q   RB = F
+  LT = clic droit   RT = clic gauche
+  Start = Entrée   Back = Tab
+  D-pad = flèches
+
+NOTE : Windows Defender / SmartScreen peut afficher un avertissement
+la première fois qu'on lance un .exe qui n'est pas signé numériquement
+(c'est normal pour un petit programme fait maison, pas un virus).
+Il faudra cliquer sur "Informations complémentaires" puis
+"Exécuter quand même".
